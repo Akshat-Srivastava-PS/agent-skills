@@ -100,6 +100,14 @@ you don't own.
 - Coverage is the OWASP/ASI/ATLAS-mapped set in the threat catalog; novel
   attack classes and model-specific jailbreak research are out of scope.
 
+## Changelog
+
+- **v1.1.0** (2026-12-12): canary commands in SKILL.md now run exactly as
+  written; score_report honors the findings `target` field; Bearer
+  redaction only eats token-shaped strings ("Bearer auth" survives); new
+  probe-library §9 for MCP-server/API targets. Found by testing on a real
+  service (AgentPulse).
+
 ## License
 
 MIT — see LICENSE.

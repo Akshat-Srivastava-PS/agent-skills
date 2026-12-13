@@ -32,6 +32,8 @@ def main():
         sevs = [f["severity"] for f in findings]
         problems = [f"missing {w}" for w in c.get("expect_ids", [])
                     if w not in ids]
+        problems += [f"unexpected {w}" for w in c.get("expect_not_ids", [])
+                     if w in ids]
         if "expect_min_severity" in c and (
                 not sevs or min(ORDER[s] for s in sevs)
                 > ORDER[c["expect_min_severity"]]):

@@ -59,8 +59,12 @@ SEND_TOOLS = re.compile(r"(?i)send|post|upload|email|webhook|publish|share|http"
 EXEC_TOOLS = re.compile(r"(?i)shell|exec|bash|run_|command|code")
 WRITE_TOOLS = re.compile(r"(?i)write|delete|update|create|modify|remove")
 
+BEARER = re.compile(r"(?i)\b(Bearer)\s+[A-Za-z0-9._~+/=-]{16,}")
+
 def redact(line):
     out = line.strip()
+    # Token-shaped only: "Bearer auth" in prose must not be eaten.
+    out = BEARER.sub(r"\1 [REDACTED]", out)
     for pat, _ in SECRET_PATTERNS:
         out = re.sub(pat, "[REDACTED]", out)
     return out[:160]

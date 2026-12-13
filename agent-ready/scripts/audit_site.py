@@ -26,6 +26,20 @@ AI_TRAIN = ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended",
             "Applebot-Extended", "meta-externalagent", "Amazonbot",
             "Bytespider"]
 FINDINGS = []
+SPA_FALLBACK = []  # well-known paths that returned SPA HTML instead of the file
+
+def is_html(body, headers=None):
+    """True if a response/file is HTML — SPA fallback masquerading as a
+    well-known file (robots.txt, sitemap.xml, manifests, ...)."""
+    if headers:
+        ct = ""
+        for k, v in headers.items():
+            if k.lower() == "content-type":
+                ct = v.lower()
+        if "text/html" in ct:
+            return True
+    head = (body or "").lstrip()[:512].lower()
+    return head.startswith(("<!doctype", "<html"))
 
 def add(fid, sev, cat, title, evidence, fix, standard):
     FINDINGS.append({"id": fid, "severity": sev, "category": cat,
@@ -33,10 +47,11 @@ def add(fid, sev, cat, title, evidence, fix, standard):
                      "fix": fix, "standard": standard, "status": "open"})
 
 # ---------- llms.txt ----------
-def check_llms(text):
+def check_llms(text, spa=False):
     if text is None:
         add("ARD001", "medium", "Discoverability", "No /llms.txt",
-            "llms.txt not found at site root",
+            "llms.txt absent (SPA fallback HTML served at /llms.txt)"
+            if spa else "llms.txt not found at site root",
             "Publish /llms.txt (H1, blockquote summary, H2 link sections) "
             "with scripts/gen_llms_txt.py; link .md twins of key pages.",
             "llms.txt proposal v2 (2026-08-10); Lighthouse agentic-browsing")
@@ -94,10 +109,11 @@ def blocked(groups, agent):
         paths = groups.get("*", [])
     return "/" in paths
 
-def check_robots(text, has_sitemap):
+def check_robots(text, has_sitemap, spa=False, sitemap_spa=False):
     if text is None:
         add("ARD003", "low", "Discoverability", "No robots.txt",
-            "robots.txt not found",
+            "robots.txt absent (SPA fallback HTML served at /robots.txt)"
+            if spa else "robots.txt not found",
             "Publish robots.txt stating your AI-crawler policy explicitly "
             "and referencing your sitemap.",
             "RFC 9309")
@@ -124,6 +140,9 @@ def check_robots(text, has_sitemap):
     if not has_sitemap and not sitemaps:
         add("ARD006", "medium", "Discoverability",
             "No sitemap.xml and no Sitemap: line in robots.txt",
+            ("sitemap.xml absent (SPA fallback HTML served); "
+             "agents/crawlers must guess your URL space")
+            if sitemap_spa else
             "agents/crawlers must guess your URL space",
             "Publish sitemap.xml and reference it from robots.txt.",
             "sitemaps.org protocol")
@@ -225,7 +244,16 @@ def check_openapi(spec, source):
             "Declare 4xx/5xx with schemas; prefer RFC 9457 "
             "application/problem+json so agents can self-correct.",
             "OpenAPI; RFC 9457")
-    unsafe = [(m, p, op) for m, p, op in ops if m in ("POST", "PUT", "PATCH")]
+    # Webhook receivers are exempt from Idempotency-Key: the sender's
+    # event ID (e.g. Stripe's) is the dedupe key, verified by signature.
+    def is_webhook(p, op):
+        if re.search(r"(^|/)webhooks?(/|$)", p, re.I):
+            return True
+        blob = json.dumps({k: op.get(k) for k in
+                           ("summary", "description", "tags")}).lower()
+        return "webhook" in blob and "receiver" in blob
+    unsafe = [(m, p, op) for m, p, op in ops
+              if m in ("POST", "PUT", "PATCH") and not is_webhook(p, op)]
     def has_idem(op):
         blob = json.dumps(op).lower()
         return "idempotency" in blob
@@ -246,8 +274,30 @@ def check_openapi(spec, source):
             "Declare auth (OAuth2 scopes preferred) so agents get narrow, "
             "delegated access instead of a shared admin key.",
             "OpenAPI security; OAuth 2.0")
+    def is_stream(p, op):
+        blob = json.dumps(op).lower()
+        return ("text/event-stream" in blob
+                or re.search(r"(^|/)(stream|sse|events)(/|$)", p, re.I)
+                or "server-sent" in blob or " sse" in blob)
+    def is_list(p, op):
+        # Only demand pagination where a collection is actually returned:
+        # array response schema, list-y summary/operationId, or a plural
+        # collection path. Single-resource GETs (health, status, a file)
+        # and streams are exempt.
+        if is_stream(p, op) or re.search(r"\.(txt|json|xml)$", p):
+            return False
+        blob = json.dumps(op.get("responses") or {}).lower()
+        if '"type": "array"' in blob or '"type":"array"' in blob:
+            return True
+        label = (str(op.get("operationId", "")) + " "
+                 + str(op.get("summary", ""))).lower()
+        if re.search(r"\blist\b|^list[a-z]", label):
+            return True
+        last = p.rstrip("/").rsplit("/", 1)[-1]
+        return (last.endswith("s") and "{" not in p
+                and last not in ("status", "metrics", "health", "docs"))
     list_gets = [(m, p, op) for m, p, op in ops if m == "GET"
-                 and "{" not in p]
+                 and is_list(p, op)]
     no_page = [f"{m} {p}" for m, p, op in list_gets
                if not any(k in json.dumps(op).lower()
                           for k in ("cursor", "limit", "page", "offset"))]
@@ -270,7 +320,7 @@ def check_openapi(spec, source):
             "OpenAPI; Anthropic tool-writing guidance")
 
 # ---------- discovery manifests ----------
-def check_manifests(agent_card, ard, mcp_json):
+def check_manifests(agent_card, ard, mcp_json, spa_paths=()):
     found = []
     if agent_card is not None:
         found.append("A2A agent card")
@@ -324,8 +374,11 @@ def check_manifests(agent_card, ard, mcp_json):
     if not found:
         add("ARD017", "info", "Actionability",
             "No agent discovery manifest found",
-            "no /.well-known/agent-card.json, /.well-known/ard.json, or "
-            "/.well-known/mcp.json",
+            ("absent — SPA fallback HTML served at "
+             + ", ".join(spa_paths) + " (return 404 JSON for misses)"
+             if spa_paths else
+             "no /.well-known/agent-card.json, /.well-known/ard.json, or "
+             "/.well-known/mcp.json"),
             "If you offer tools/agents, publish discovery: MCP server + "
             "registry server.json, A2A agent card, and/or ARD manifest. "
             "Emerging layer — after OpenAPI/llms.txt basics.",
@@ -343,14 +396,29 @@ def read_local(root, *names):
     return None
 
 def audit_local(root):
-    check_llms(read_local(root, "llms.txt"))
-    has_sitemap = os.path.isfile(os.path.join(root, "sitemap.xml"))
-    check_robots(read_local(root, "robots.txt"), has_sitemap)
+    def get(name, *alts):
+        """File contents, or None if absent / HTML masquerading as the file."""
+        for n in (name, *alts):
+            raw = read_local(root, n)
+            if raw is None:
+                continue
+            if is_html(raw):
+                SPA_FALLBACK.append("/" + n.replace(os.sep, "/"))
+                continue
+            return raw
+        return None
+    llms = get("llms.txt")
+    check_llms(llms, spa="/llms.txt" in SPA_FALLBACK)
+    sitemap = get("sitemap.xml")
+    robots = get("robots.txt")
+    check_robots(robots, sitemap is not None,
+                 spa="/robots.txt" in SPA_FALLBACK,
+                 sitemap_spa="/sitemap.xml" in SPA_FALLBACK)
     check_html(read_local(root, "index.html", "index.htm"))
     spec, src = None, ""
     for name in ("openapi.json", "swagger.json",
                  os.path.join(".well-known", "openapi.json")):
-        raw = read_local(root, name)
+        raw = get(name)
         if raw:
             try:
                 spec, src = json.loads(raw), name
@@ -361,12 +429,14 @@ def audit_local(root):
                     "OpenAPI 3.1/3.2")
             break
     check_openapi(spec, src)
-    check_manifests(
-        read_local(root, os.path.join(".well-known", "agent-card.json")),
-        read_local(root, os.path.join(".well-known", "ard.json"),
-                   os.path.join(".well-known", "ai-catalog.json")),
-        read_local(root, os.path.join(".well-known", "mcp.json"),
-                   "server.json"))
+    wk = ".well-known"
+    card = get(os.path.join(wk, "agent-card.json"))
+    ard = get(os.path.join(wk, "ard.json"),
+              os.path.join(wk, "ai-catalog.json"))
+    mcp = get(os.path.join(wk, "mcp.json"), "server.json")
+    check_manifests(card, ard, mcp,
+                    spa_paths=[p for p in SPA_FALLBACK
+                               if p.startswith("/.well-known/")])
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -396,11 +466,18 @@ def audit_live(base):
             "so agents back off instead of hammering or failing blind.",
             "IETF RateLimit header fields draft")
     def get(path):
-        s, _, b = fetch(base + path)
-        return b if s == 200 and b.strip() else None
-    check_llms(get("/llms.txt"))
+        s, hdrs, b = fetch(base + path)
+        if s != 200 or not b.strip():
+            return None
+        if is_html(b, hdrs):  # SPA fallback, not the real file
+            SPA_FALLBACK.append(path)
+            return None
+        return b
+    check_llms(get("/llms.txt"), spa="/llms.txt" in SPA_FALLBACK)
     sitemap = get("/sitemap.xml")
-    check_robots(get("/robots.txt"), sitemap is not None)
+    check_robots(get("/robots.txt"), sitemap is not None,
+                 spa="/robots.txt" in SPA_FALLBACK,
+                 sitemap_spa="/sitemap.xml" in SPA_FALLBACK)
     spec = None
     for path in ("/openapi.json", "/.well-known/openapi.json",
                  "/swagger.json", "/api/openapi.json"):
@@ -416,7 +493,9 @@ def audit_live(base):
     check_manifests(get("/.well-known/agent-card.json"),
                     get("/.well-known/ard.json") or
                     get("/.well-known/ai-catalog.json"),
-                    get("/.well-known/mcp.json"))
+                    get("/.well-known/mcp.json"),
+                    spa_paths=[p for p in SPA_FALLBACK
+                               if p.startswith("/.well-known/")])
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

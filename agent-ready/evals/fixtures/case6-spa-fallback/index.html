@@ -1,0 +1,14 @@
+<html><head><title>Acme</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Acme","url":"https://acme.example"}</script>
+</head><body><header><nav><a href="/">Home</a></nav></header>
+<main><h1>Acme</h1><p>Widgets for agents.</p>
+<form><label for="q">Search</label><input id="q" type="text">
+<button type="submit">Search</button></form>
+<script>
+if (document.modelContext) {
+  document.modelContext.registerTool({name:"search_widgets",
+    description:"Search the widget catalog",
+    inputSchema:{type:"object",properties:{q:{type:"string"}}},
+    execute: async ({q}) => fetch("/api/search?q="+q)});
+}
+</script></main><footer>© Acme</footer></body></html>

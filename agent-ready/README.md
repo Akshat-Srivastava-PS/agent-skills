@@ -42,7 +42,7 @@ python3 scripts/audit_site.py https://example.com --format json > findings.json
 python3 scripts/score_report.py findings.json --markdown report.md
 python3 scripts/gen_llms_txt.py inventory.json -o llms.txt
 python3 scripts/gen_llms_txt.py --validate llms.txt
-python3 evals/run_evals.py   # 7/7 must pass
+python3 evals/run_evals.py   # 8/8 must pass
 ```
 
 Stdlib-only Python 3.9+. Live mode makes one polite, identified request
@@ -71,6 +71,14 @@ versions and adoption status: `references/audit-rubric.md`.
   build time (which you want anyway for agents).
 - Opening a surface to agents widens your attack surface. Pair with
   agent-red-team before you ship an MCP server or agent API.
+
+## Changelog
+
+- **v1.1.0** (2026-12-12): SPA-fallback detection (HTML 200 at
+  robots.txt/sitemap.xml/manifests now reported as absent, not present or
+  "invalid JSON"); score formula printed in every report; OpenAPI lint
+  exemptions for SSE streams, single-resource GETs, and webhook receivers.
+  Found by testing on a real service (AgentPulse).
 
 ## License
 

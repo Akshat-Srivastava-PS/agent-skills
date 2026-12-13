@@ -4,7 +4,7 @@ description: Audit a website or API for how usable it is by AI agents, score it 
 license: MIT
 compatibility: Requires Python 3.9+ (stdlib only) for bundled scripts. Works in Claude Code, Cursor, Codex, and other Agent Skills hosts.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Akshat Srivastava"
 ---
 

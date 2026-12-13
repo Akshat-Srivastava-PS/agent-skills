@@ -1,0 +1,12 @@
+# Acme
+
+> Acme sells widgets with a public API and MCP server for AI agents.
+
+## Docs
+
+- [Quickstart](https://acme.example/docs/quickstart.md): 5-minute setup
+- [API reference](https://acme.example/docs/api.md): REST API, OpenAPI at /openapi.json
+
+## Optional
+
+- [Changelog](https://acme.example/changelog.md)
