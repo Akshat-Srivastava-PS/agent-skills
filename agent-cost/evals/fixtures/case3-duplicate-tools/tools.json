@@ -1,0 +1,40 @@
+{
+  "tools": [
+    {
+      "name": "search_records",
+      "description": "Search customer records by name email account status and region",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_records",
+      "description": "Search customer records by name email account status and region",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "find_records",
+      "description": "Search customer records by name email account status and region quickly",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

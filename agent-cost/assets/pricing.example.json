@@ -1,0 +1,20 @@
+{
+  "source": "Anthropic Claude Platform pricing docs (example values only \u2014 verify current pricing)",
+  "as_of": "2026-12-12",
+  "models": {
+    "example-sonnet": {
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "cache_write_per_mtok": 2.5,
+      "cache_hit_per_mtok": 0.1,
+      "note": "Claude Sonnet 5.5 rates as listed 2026-12-12; 5-minute cache write."
+    },
+    "example-generic": {
+      "input_per_mtok": 3.0,
+      "output_per_mtok": 15.0,
+      "cache_write_per_mtok": 3.75,
+      "cache_hit_per_mtok": 0.3,
+      "note": "Illustrative 1.25x write / 0.1x hit shape. Replace with your provider's current rates."
+    }
+  }
+}

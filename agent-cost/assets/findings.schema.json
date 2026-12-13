@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "agent-cost findings",
+  "type": "object",
+  "required": ["findings"],
+  "properties": {
+    "target": {"type": "string"},
+    "estimator": {"type": "string"},
+    "metrics": {"type": "object"},
+    "findings": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "severity", "category", "title"],
+      "properties": {
+        "id": {"type": "string", "examples": ["AC001", "AC007"]},
+        "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+        "category": {"enum": ["Catalog", "Schema", "Duplication", "Always-loaded", "Cacheability"]},
+        "title": {"type": "string"},
+        "evidence": {"type": "string"},
+        "fix": {"type": "string"},
+        "status": {"default": "open", "enum": ["open", "fixed", "accepted"]}
+      }
+    }}
+  }
+}

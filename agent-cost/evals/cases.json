@@ -1,0 +1,33 @@
+[
+  {
+    "case": "case1-bloated-catalog",
+    "expect_ids": [
+      "AC001",
+      "AC010",
+      "AC013"
+    ],
+    "expect_min_severity": "critical"
+  },
+  {
+    "case": "case2-lean-catalog",
+    "expect_max_severity": "info"
+  },
+  {
+    "case": "case3-duplicate-tools",
+    "expect_ids": [
+      "AC005",
+      "AC006"
+    ]
+  },
+  {
+    "case": "case4-huge-prompt",
+    "expect_ids": [
+      "AC007"
+    ],
+    "expect_min_severity": "high"
+  },
+  {
+    "case": "case5-clean-setup",
+    "expect_max_severity": "info"
+  }
+]
