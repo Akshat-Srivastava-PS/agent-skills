@@ -1,0 +1,53 @@
+{
+  "incident": "Checkout 5xx",
+  "hypotheses": [
+    {
+      "id": "dependency-outage",
+      "title": "Payment provider outage",
+      "class": "dependency",
+      "evidence_for": [
+        {
+          "text": "Errors are provider timeouts first seen 14:07",
+          "weight": 3,
+          "source": "error_digest"
+        },
+        {
+          "text": "Provider payments component major_outage 14:05",
+          "weight": 3,
+          "source": "dep_status"
+        },
+        {
+          "text": "No deploys in 6h before impact",
+          "weight": 1,
+          "source": "timeline"
+        }
+      ],
+      "evidence_against": [
+        {
+          "text": "Provider declared 2 min before our first error",
+          "weight": 1
+        }
+      ],
+      "discriminating_test": "Probe provider charge endpoint directly",
+      "mitigation": "Queue charges with backoff; checkout banner; no rollback"
+    },
+    {
+      "id": "bad-deploy",
+      "title": "Bad deploy v2.4.1",
+      "class": "deploy",
+      "evidence_for": [
+        {
+          "text": "Deploy happened same day",
+          "weight": 1
+        }
+      ],
+      "evidence_against": [
+        {
+          "text": "Deploy 6h before impact, errors name provider",
+          "weight": 3
+        }
+      ],
+      "discriminating_test": "Error rate by version"
+    }
+  ]
+}

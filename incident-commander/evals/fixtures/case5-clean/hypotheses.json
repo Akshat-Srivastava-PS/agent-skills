@@ -1,0 +1,19 @@
+{
+  "incident": "none",
+  "hypotheses": [
+    {
+      "id": "no-incident",
+      "title": "No incident; normal operation",
+      "class": "other",
+      "evidence_for": [
+        {
+          "text": "Zero errors in window",
+          "weight": 1,
+          "source": "error_digest"
+        }
+      ],
+      "evidence_against": [],
+      "discriminating_test": "Check other instances/windows for coverage"
+    }
+  ]
+}

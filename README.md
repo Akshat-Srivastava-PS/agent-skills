@@ -2,7 +2,7 @@
 
 Agent Skills for the agent era — by [Akshat Srivastava](https://github.com/Akshat-Srivastava-PS).
 
-Three skills, one theme: **agents are your new users, your new attack surface — and your new cost center.**
+Four skills, one theme: **agents are your new users, your new attack surface, your new cost center — and your 3 a.m. page.**
 
 ## Skills
 
@@ -21,6 +21,11 @@ Audit a site/API for agent usability and score it A–F across Discoverability, 
 
 Audit an AI agent / MCP setup's token and cost surface — tool-catalog size, schema bloat, duplicate tools, always-loaded prompt/skill cost, cacheability — score it A–F, price a session with and without prompt caching, and cut it with measured before/after. Deterministic stdlib-only scripts, config-driven dated pricing, token counts honestly labeled as estimates, and a 7-case eval suite. Built because catalog token cost is the #1 complaint against the biggest skills repo on GitHub, and output compression doesn't touch it.
 
+### [incident-commander](incident-commander/)
+*L3 production incident triage: evidence first, ranked hypotheses, mitigation behind an approval gate.*
+
+When production breaks: declare severity and impact, gather evidence in parallel (dependency status, recent changes, error digest, merged timeline), rank root-cause hypotheses with evidence for/against and a discriminating test each, propose mitigations with blast radius and reversibility, and write the postmortem-ready report while it happens. Deterministic stdlib-only scripts (timeline merger, error-signature digest, hypothesis scorer, dependency-status checker), secrets redacted everywhere, mitigation never executed without an explicit human yes, and a 5-case eval suite. Ops/SRE was absent from every top-10 skills repo; this is the playbook from leading L3 production support for a major e-commerce client.
+
 ## Install
 
 Each skill follows the [Agent Skills spec](https://agentskills.io) and works across harnesses. Copy a skill folder into your project's skills directory:
@@ -29,7 +34,7 @@ Each skill follows the [Agent Skills spec](https://agentskills.io) and works acr
 - **Cursor:** `.agents/skills/<skill-name>/` (or `.cursor/skills/`)
 - **Codex:** `.agents/skills/<skill-name>/`
 
-Then ask your agent to use it — e.g. "red-team my agent integration", "audit my API for agent readiness", or "why is my agent so expensive?".
+Then ask your agent to use it — e.g. "red-team my agent integration", "audit my API for agent readiness", "why is my agent so expensive?", or "checkout is throwing 5xx, triage it".
 
 ## Design principles
 

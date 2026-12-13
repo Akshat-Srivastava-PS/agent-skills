@@ -1,0 +1,4 @@
+2026-12-10T10:00:00Z INFO starting worker api_key=sk-live-1234567890abcdef1234567890
+2026-12-10T10:01:00Z ERROR auth failed Authorization: Bearer abcdefghijklmnopqrstuvwxyz0123456789
+2026-12-10T10:02:00Z ERROR db connect failed password=hunter2secretvalue host=db1
+2026-12-10T10:03:00Z ERROR aws call failed key AKIAIOSFODNN7EXAMPLE region=us-east-1

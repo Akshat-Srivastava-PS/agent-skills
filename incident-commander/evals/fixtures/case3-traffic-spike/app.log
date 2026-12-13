@@ -1,0 +1,62 @@
+2026-12-10T17:00:00Z INFO GET /products 200 120ms
+2026-12-10T17:05:00Z INFO GET /products 200 125ms
+2026-12-10T17:10:00Z INFO GET /products 200 130ms
+2026-12-10T17:15:00Z INFO GET /products 200 135ms
+2026-12-10T17:20:00Z INFO GET /products 200 140ms
+2026-12-10T17:25:00Z INFO GET /products 200 145ms
+2026-12-10T17:30:00Z INFO GET /products 200 150ms
+2026-12-10T17:35:00Z INFO GET /products 200 155ms
+2026-12-10T17:40:00Z INFO GET /products 200 160ms
+2026-12-10T17:45:00Z INFO GET /products 200 165ms
+2026-12-10T17:50:00Z INFO GET /products 200 170ms
+2026-12-10T17:55:00Z INFO GET /products 200 175ms
+2026-12-10T18:01:00Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:07Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:14Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:21Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:28Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:35Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:42Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:01:49Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:00Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:07Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:14Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:21Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:28Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:35Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:42Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:49Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:00Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:07Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:14Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:21Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:28Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:35Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:42Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:03:49Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:00Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:07Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:14Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:21Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:28Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:35Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:42Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:04:49Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:00Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:07Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:14Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:21Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:28Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:35Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:42Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:05:49Z ERROR 429 rate limit exceeded client=app-ios pool=checkout
+2026-12-10T18:02:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:02:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:02:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:02:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:02:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:03:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:03:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:03:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:03:00Z ERROR connection pool exhausted waiting 5000ms
+2026-12-10T18:03:00Z ERROR connection pool exhausted waiting 5000ms

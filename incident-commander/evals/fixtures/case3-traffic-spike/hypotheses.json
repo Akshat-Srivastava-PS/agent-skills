@@ -1,0 +1,37 @@
+{
+  "incident": "Checkout latency + 429s",
+  "hypotheses": [
+    {
+      "id": "traffic-spike",
+      "title": "Flash-sale traffic saturating checkout pool",
+      "class": "traffic",
+      "evidence_for": [
+        {
+          "text": "429 + pool exhaustion start 18:01, 1 min after push",
+          "weight": 3,
+          "source": "timeline"
+        },
+        {
+          "text": "Latency rose before errors",
+          "weight": 2
+        }
+      ],
+      "evidence_against": [],
+      "discriminating_test": "Request rate vs baseline by endpoint",
+      "mitigation": "Scale checkout tier; shed non-critical load"
+    },
+    {
+      "id": "bad-deploy",
+      "title": "Bad deploy",
+      "class": "deploy",
+      "evidence_for": [],
+      "evidence_against": [
+        {
+          "text": "No deploys today; errors are saturation, not logic",
+          "weight": 3
+        }
+      ],
+      "discriminating_test": "Deploy log check"
+    }
+  ]
+}

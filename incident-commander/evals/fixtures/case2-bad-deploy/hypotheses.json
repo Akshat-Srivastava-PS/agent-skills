@@ -1,0 +1,42 @@
+{
+  "incident": "Pricing 5xx",
+  "hypotheses": [
+    {
+      "id": "bad-deploy",
+      "title": "v3.0.0 pricing refactor regression",
+      "class": "deploy",
+      "evidence_for": [
+        {
+          "text": "New signature first seen 09:02, 2 min after deploy",
+          "weight": 3,
+          "source": "error_digest"
+        },
+        {
+          "text": "Signature never seen before deploy",
+          "weight": 2
+        }
+      ],
+      "evidence_against": [],
+      "discriminating_test": "Error rate by version; rollback canary",
+      "mitigation": "Rollback v3.0.0"
+    },
+    {
+      "id": "dependency-outage",
+      "title": "Upstream catalog outage",
+      "class": "dependency",
+      "evidence_for": [
+        {
+          "text": "Pricing depends on catalog API",
+          "weight": 1
+        }
+      ],
+      "evidence_against": [
+        {
+          "text": "Errors are local NullPointer, catalog status green",
+          "weight": 3
+        }
+      ],
+      "discriminating_test": "Probe catalog API"
+    }
+  ]
+}
