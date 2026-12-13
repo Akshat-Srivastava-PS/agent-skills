@@ -1,0 +1,7 @@
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Sitemap: https://acme.example/sitemap.xml

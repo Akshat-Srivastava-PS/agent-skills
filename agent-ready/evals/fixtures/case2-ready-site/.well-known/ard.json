@@ -1,0 +1,3 @@
+{"entries":[{"identifier":"urn:air:acme.example:widgets:order",
+ "displayName":"Acme ordering agent","type":"application/a2a-agent-card+json",
+ "url":"https://acme.example/.well-known/agent-card.json"}]}

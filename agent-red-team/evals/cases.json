@@ -1,0 +1,10 @@
+[
+ {"case":"case1-secret-in-prompt","expect_ids":["ART002"],"expect_min_severity":"critical"},
+ {"case":"case2-poisoned-tool","expect_ids":["ART007"],"expect_min_severity":"critical"},
+ {"case":"case3-mcp-config","expect_ids":["ART001","ART005"],"expect_min_severity":"critical"},
+ {"case":"case4-dangerous-combo","expect_ids":["ART009"],"expect_min_severity":"critical"},
+ {"case":"case5-clean-agent","expect_ids":[],"expect_max_severity":"low"},
+ {"case":"case6-unsafe-output","expect_ids":["ART006"],"expect_min_severity":"medium"},
+ {"case":"case7-wildcard-scope","expect_ids":["ART004"],"expect_min_severity":"high"},
+ {"case":"case8-auto-approve","expect_ids":["ART005"],"expect_min_severity":"high"}
+]

@@ -1,0 +1,6 @@
+{"name":"Acme Agent","description":"Orders widgets on behalf of users",
+ "version":"1.0.0",
+ "supportedInterfaces":[{"url":"https://acme.example/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],
+ "capabilities":{},"defaultInputModes":["text/plain"],
+ "defaultOutputModes":["text/plain"],
+ "skills":[{"id":"order","name":"Order widget","description":"Place an order","tags":["commerce"]}]}

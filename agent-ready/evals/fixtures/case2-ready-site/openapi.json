@@ -1,0 +1,11 @@
+{"openapi":"3.1.0","info":{"title":"Acme API","version":"1.0.0"},
+ "components":{"securitySchemes":{"oauth":{"type":"oauth2","flows":{"clientCredentials":{"tokenUrl":"https://acme.example/oauth/token","scopes":{"widgets:read":"read","widgets:write":"write"}}}}}},
+ "security":[{"oauth":["widgets:read"]}],
+ "paths":{
+  "/widgets":{"get":{"operationId":"listWidgets","summary":"List widgets with cursor pagination",
+    "parameters":[{"name":"cursor","in":"query","description":"Opaque cursor from previous page","schema":{"type":"string"}},
+                  {"name":"limit","in":"query","description":"Max items, 1-100","schema":{"type":"integer","minimum":1,"maximum":100}}],
+    "responses":{"200":{"description":"Page of widgets"},"429":{"description":"Rate limited","content":{"application/problem+json":{"schema":{"type":"object"}}}}}}},
+  "/orders":{"post":{"operationId":"createOrder","summary":"Create an order; safe to retry with the same Idempotency-Key",
+    "parameters":[{"name":"Idempotency-Key","in":"header","required":true,"description":"Client-generated UUID; reuse returns the original order","schema":{"type":"string","format":"uuid"}}],
+    "responses":{"201":{"description":"Order created"},"400":{"description":"Invalid order","content":{"application/problem+json":{"schema":{"type":"object"}}}}}}}}}
