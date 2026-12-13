@@ -2,6 +2,8 @@
 
 Agent Skills for the agent era — by [Akshat Srivastava](https://github.com/Akshat-Srivastava-PS).
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Six skills, one theme: **agents are your new users, your new attack surface, your new cost center — and your 3 a.m. page.**
 
 ## Skills
@@ -38,7 +40,24 @@ One question at a time, each with a recommended answer, across eight branches �
 
 ## Install
 
-Each skill follows the [Agent Skills spec](https://agentskills.io) and works across harnesses. Copy a skill folder into your project's skills directory:
+Each skill follows the [Agent Skills spec](https://agentskills.io) and works across harnesses.
+
+**Any harness (skills.sh CLI):**
+
+```bash
+npx skills add Akshat-Srivastava-PS/agent-skills
+```
+
+Add `-g` for a global install, or `--skill agent-red-team` for a single skill. The CLI detects your installed agents (Claude Code, Cursor, Codex, OpenCode, and more).
+
+**Claude Code plugin marketplace:**
+
+```
+/plugin marketplace add Akshat-Srivastava-PS/agent-skills
+/plugin install akshat-agent-skills@akshat-skills
+```
+
+**Manual copy:** copy a skill folder into your project's skills directory:
 
 - **Claude Code:** `.claude/skills/<skill-name>/`
 - **Cursor:** `.agents/skills/<skill-name>/` (or `.cursor/skills/`)
