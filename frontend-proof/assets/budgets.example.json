@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to budgets.json and adjust. CWV defaults from web.dev (LCP 2.5s, INP 200ms, CLS 0.1 good thresholds, verified 2026-12-12). Size caps are starting points.",
+  "metrics": {
+    "lcp_ms": {"max": 2500, "label": "LCP (ms)"},
+    "inp_ms": {"max": 200, "label": "INP (ms)"},
+    "cls": {"max": 0.1, "label": "CLS"},
+    "tbt_ms": {"max": 200, "label": "Total Blocking Time (ms)"},
+    "total_bytes": {"max": 1600000, "label": "Total transfer (bytes)"},
+    "js_bytes": {"max": 350000, "label": "JavaScript transfer (bytes)"},
+    "performance_score": {"min": 0.9, "label": "Lighthouse performance score"}
+  }
+}

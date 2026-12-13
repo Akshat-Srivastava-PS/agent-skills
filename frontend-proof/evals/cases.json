@@ -1,0 +1,8 @@
+[
+  {"id": "case1-a11y-violations", "asserts": "planted alt/label/contrast/lang/name/id/heading/target/tabindex violations all caught, exit 1"},
+  {"id": "case2-clean", "asserts": "clean accessible HTML: zero findings, exit 0"},
+  {"id": "case3-budget", "asserts": "over-budget fails; under passes with baseline deltas; Lighthouse report parsed"},
+  {"id": "case4-bundle-generated", "asserts": "bloated duplicate chunks fail budgets and are named; lean passes with negative diff"},
+  {"id": "case5-bundle-lean", "asserts": "lean dist passes budgets"},
+  {"id": "case6-visual", "asserts": "identical 0%, half-changed 50% with bbox, slight shift under threshold passes, PNG decoder quarter-change"}
+]

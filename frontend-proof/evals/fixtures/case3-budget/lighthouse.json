@@ -1,0 +1,7 @@
+{"audits": {
+  "largest-contentful-paint": {"numericValue": 1950},
+  "cumulative-layout-shift": {"numericValue": 0.03},
+  "total-blocking-time": {"numericValue": 110},
+  "total-byte-weight": {"numericValue": 900000},
+  "resource-summary": {"details": {"items": [{"resourceType": "script", "transferSize": 230000}]}}
+ }, "categories": {"performance": {"score": 0.94}, "accessibility": {"score": 0.98}}}
